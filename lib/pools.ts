@@ -13,9 +13,32 @@ export function walletOf(user?: string): string | undefined {
  * Stats page for known pools (checked by hand):
  *   Braiins Solo  solo.stratum.braiins.com -> https://solo.braiins.com/stats/<address>
  *   ckpool solo   solo.ckpool.org, eusolo.ckpool.org, ... -> https://<host>/users/<address>
+ *   MiningHashPool -> generic/coin-mode dashboard; enter an address manually there.
  * Unknown pools get no link rather than a guessed one.
  */
-export function poolStatsUrl(host?: string, user?: string): string | undefined {
+export function poolStatsUrl(host?: string, user?: string, port?: number): string | undefined {
+  // Use only the exact domain and a known endpoint. Never forward a wallet or worker name.
+  const mhp = /^(?:(?:stratum\+tcp|stratum2\+tcp):\/\/)?mininghashpool\.com(?::([0-9]{1,5}))?$/i.exec(host?.trim() ?? "");
+  if (mhp) {
+    const embeddedPort = mhp[1] === undefined ? undefined : Number(mhp[1]);
+    const validPort = (value: number | undefined) =>
+      value === undefined || (Number.isInteger(value) && value >= 1 && value <= 65535);
+    if (!validPort(embeddedPort) || !validPort(port)) return undefined;
+    if (embeddedPort !== undefined && port !== undefined && embeddedPort !== port) return undefined;
+    switch (port ?? embeddedPort) {
+      case 4661: case 4662: case 4663:
+      case 5661: case 5662: case 5663:
+        return "https://mininghashpool.com/miner-dashboard/?lang=en";
+      case 4771: case 5771:
+        return "https://mininghashpool.com/together/btc/";
+      case 4772: case 5772:
+        return "https://mininghashpool.com/together/";
+      case 4773: case 5773:
+        return "https://mininghashpool.com/together/vmesh/";
+      default:
+        return "https://mininghashpool.com/";
+    }
+  }
   const h = host?.trim().toLowerCase().replace(/^stratum\+tcp:\/\//, "");
   const addr = walletOf(user);
   if (!h) return undefined;
