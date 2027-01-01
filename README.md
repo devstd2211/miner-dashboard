@@ -81,7 +81,11 @@ and a Bitaxe Gamma 601 on AxeOS v2.15.
   - frequency, core voltage in mV (set / actual)
   - pool: host, connected, fallback in use, accepted/rejected shares and reject %, ping; the host links
     to the pool's stats page for the wallet in the stratum user (Braiins Solo:
-    `solo.braiins.com/stats/<address>`, ckpool solo: `<host>/users/<address>`; other pools: no link)
+    `solo.braiins.com/stats/<address>`, ckpool solo: `<host>/users/<address>`;
+    [MiningHashPool](https://mininghashpool.com/) opens its generic, SOLO or Together dashboard
+    according to the configured port, without forwarding the wallet or worker name.
+    Enter an address manually if looking up personal stats. These are links only; the dashboard
+    makes no automatic requests to MiningHashPool. Other pools: no link)
   - difficulty of the newest nonce, live from the nonce feed (amber when it was sent to the
     pool as a share), and the best nonce of the last 10 minutes (every nonce counts, not only
     the shares); both also in the compact cards and the table

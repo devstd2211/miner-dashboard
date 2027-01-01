@@ -36,14 +36,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-/** Pool host; links to the pool's stats page for this wallet when the pool is known. */
+/** Pool host; links to a known pool's stats page. */
 function PoolHost({ host, port, user }: { host?: string; port?: number; user?: string }) {
   // Narrow cards wrap only before the port, never inside the host name or the port.
   const text = <>{host ?? "—"}{port ? <><wbr />:{port}</> : null}</>;
-  const url = poolStatsUrl(host, user);
+  const url = poolStatsUrl(host, user, port);
   if (!url) return <span className="break-words">{text}</span>;
   return (
-    <a href={url} target="_blank" rel="noreferrer" title="Pool stats for this wallet"
+    <a href={url} target="_blank" rel="noreferrer" title="Open pool stats"
       className="break-words underline decoration-zinc-500 decoration-dotted underline-offset-4 hover:text-amber-400 hover:decoration-amber-400">
       {text}
     </a>
